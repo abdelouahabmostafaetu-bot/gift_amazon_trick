@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول وإنشاء حساب</title>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+:root{--bg:#0f1b1e;--card:#16282c;--line:rgba(255,255,255,.12);--gold:#ffc94a;--green:#34d399;--ink:#f2fbf7;--muted:#a9c2bc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(60% 55% at 50% 0%,rgba(52,211,153,.18),transparent 70%),var(--bg);color:var(--ink);font-family:system-ui,sans-serif;padding:20px}
+.card{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+h1{margin:0 0 6px;font-size:1.6rem}.muted{color:var(--muted);margin:0 0 18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.tab{padding:11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
+.tab.on{background:var(--gold);color:#1b1400;border-color:var(--gold)}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input:focus{outline:0;border-color:var(--green)}
+.btn{width:100%;margin-top:18px;padding:14px;border:0;border-radius:999px;background:var(--gold);color:#1b1400;font-weight:800;font-size:1rem;cursor:pointer}
+.note{margin-top:14px;padding:12px;border-radius:14px;background:rgba(255,201,74,.1);display:none}
+.cf-turnstile{margin-top:16px}
+</style>
+</head>
+<body>
+<main class="card">
+<h1 id="title">إنشاء حساب</h1>
+<p class="muted">نفس أسلوب Oxaam: تبويبات، نموذج نظيف، وفحص Cloudflare.</p>
+<div class="tabs">
+<button class="tab on" id="tabSignup" type="button">إنشاء حساب</button>
+<button class="tab" id="tabSignin" type="button">تسجيل الدخول</button>
+</div>
+<form id="form">
+<div id="nameWrap"><label>الاسم الكامل</label><input name="name" placeholder="اسمك"></div>
+<label>البريد الإلكتروني</label><input name="email" type="email" required placeholder="you@example.com">
+<div id="phoneWrap"><label>رقم الهاتف</label><input name="phone" placeholder="05xxxxxxxx"></div>
+<label>كلمة المرور</label><input name="password" type="password" required placeholder="••••••••">
+<!-- ضع مفتاح Turnstile الخاص بك مكان YOUR_SITE_KEY -->
+<div class="cf-turnstile" data-sitekey="YOUR_SITE_KEY"></div>
+<button class="btn" id="submitBtn" type="submit">إنشاء حساب مجاني</button>
+<div class="note" id="note"></div>
+</form>
+</main>
+<script>
+const tabSignup=document.getElementById('tabSignup'),tabSignin=document.getElementById('tabSignin');
+const nameWrap=document.getElementById('nameWrap'),phoneWrap=document.getElementById('phoneWrap');
+const title=document.getElementById('title'),submitBtn=document.getElementById('submitBtn'),note=document.getElementById('note');
+let mode='signup';
+function setMode(m){mode=m;tabSignup.classList.toggle('on',m==='signup');tabSignin.classList.toggle('on',m==='signin');
+nameWrap.style.display=phoneWrap.style.display=m==='signup'?'block':'none';
+title.textContent=m==='signup'?'إنشاء حساب':'تسجيل الدخول';
+submitBtn.textContent=m==='signup'?'إنشاء حساب مجاني':'دخول';}
+tabSignup.onclick=()=>setMode('signup');tabSignin.onclick=()=>setMode('signin');
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+note.style.display='block';
+note.textContent='هذا نموذج تجريبي فقط. للعمل الحقيقي اربطه بخادمك وتحقق من Turnstile في الخادم.';});
+</script>
+</body>
+</html>
